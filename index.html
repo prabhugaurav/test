@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sur — Music Discovery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar p-3">
+            <a class="brand d-flex align-items-center gap-2 text-decoration-none mb-4" href="#">
+                <span class="brand-mark"><i class="bi bi-soundwave"></i></span><span>sur<span
+                        class="brand-dot">.</span></span>
+            </a>
+            <div class="nav-label">MENU</div>
+            <nav class="nav flex-column gap-1 mb-4">
+                <a class="nav-link active" href="#" data-view="home"><i class="bi bi-house-door"></i> Home</a>
+                <a class="nav-link" href="#" data-view="trending"><i class="bi bi-fire"></i> Trending</a>
+                <a class="nav-link" href="#" data-view="favorites"><i class="bi bi-heart"></i> Liked songs</a>
+                <a class="nav-link" href="#" data-view="recent"><i class="bi bi-clock-history"></i> Recently played</a>
+            </nav>
+            <div class="playlist-nav-heading d-flex align-items-center justify-content-between">
+                <div class="nav-label mb-0">YOUR PLAYLISTS</div>
+                <button class="btn btn-sm playlist-create-icon" id="createPlaylistBtn" type="button"
+                    aria-label="Create playlist" title="Create playlist"><i class="bi bi-plus-lg"></i></button>
+            </div>
+            <nav class="nav flex-column gap-1 mt-2" id="playlistNav"></nav>
+            <div class="sidebar-note mt-auto">
+                <div class="small fw-semibold mb-1">Your music, your way.</div>
+                <div class="small text-secondary">Discover songs and open them on YouTube.</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar d-flex align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-icon d-lg-none" id="menuToggle" aria-label="Toggle menu"><i
+                            class="bi bi-list"></i></button>
+                    <div class="search-wrap">
+                        <i class="bi bi-search"></i>
+                        <input id="searchInput" type="search" class="form-control"
+                            placeholder="Search songs, artists..." aria-label="Search songs and artists">
+                        <kbd>⌘ K</kbd>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="topbar-caption d-none d-sm-inline">Good music. Good mood.</span>
+                    <div class="avatar">S</div>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="welcome-strip mb-3">
+                    <div><span class="eyebrow">WELCOME TO YOUR MUSIC SPACE</span>
+                        <h2 class="welcome-title">Good music. <span>Better moments.</span></h2>
+                    </div>
+                    <span class="library-pill"><i class="bi bi-vinyl-fill"></i> Your personal library</span>
+                </div>
+                <!-- <section class="hero-panel mb-4">
+                    <div class="hero-copy">
+                        <span class="eyebrow"><i class="bi bi-stars me-1"></i> YOUR DAILY SOUNDTRACK</span>
+                        <h1>Find your next<br><span>favorite song.</span></h1>
+                        <p>Fresh discoveries, timeless favorites and music for every mood.</p>
+                        <a href="#trendingSection" class="btn btn-light rounded-pill px-4 fw-semibold">Explore music <i
+                                class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="disc disc-one"></div>
+                        <div class="disc disc-two"></div>
+                        <div class="hero-orbit"></div>
+                        <i class="bi bi-music-note-beamed hero-note"></i>
+                    </div>
+                    <div class="hero-glow"></div>
+                </section> -->
+
+                <section class="category-section mb-4" aria-label="Browse music categories">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <div>
+                            <div class="eyebrow text-gradient">PICK YOUR VIBE</div>
+                            <h2 class="category-title">Explore by mood</h2>
+                        </div>
+                        <button class="category-reset" type="button" data-category="all">View all <i
+                                class="bi bi-arrow-right"></i></button>
+                    </div>
+                    <!-- <div class="category-chips" id="categoryChips">
+                        <button class="category-chip active" type="button" data-category="all"><i class="bi bi-grid"></i> All music</button>
+                        <button class="category-chip" type="button" data-category="Trending"><i class="bi bi-fire"></i> Trending</button>
+                        <button class="category-chip" type="button" data-category="Bollywood"><i class="bi bi-stars"></i> Bollywood</button>
+                        <button class="category-chip" type="button" data-category="Romantic"><i class="bi bi-heart"></i> Romantic</button>
+                        <button class="category-chip" type="button" data-category="New"><i class="bi bi-sparkles"></i> New releases</button>
+                    </div> -->
+                    <div class="filters-panel">
+                        <div class="mb-1">
+                            <label class="form-label"><strong>All Languages</strong></label>
+                            <select id="languageFilter" class="form-select">
+                                <option value="">All Languages</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label"><strong>All Moods</strong></label>
+                            <select id="moodFilter" class="form-select">
+                                <option value="">All Moods</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label"><strong>All Genres</strong></label>
+                            <select id="genreFilter" class="form-select">
+                                <option value="">All Genres</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label"><strong>All Specials</strong></label>
+                            <select id="specialFilter" class="form-select">
+                                <option value="">All Specials</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label"><strong>All Singers</strong></label>
+                            <select id="singerFilter" class="form-select">
+                                <option value="">All Singers</option>
+                            </select>
+                        </div>
+                        <button id="resetFiltersBtn" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset Filters
+                        </button>
+
+                    </div>
+                </section>
+
+                <section class="mb-5" id="trendingSection">
+                    <div class="section-heading">
+                        <div>
+                            <div class="eyebrow text-gradient">MADE FOR YOUR EARS</div>
+                            <h2 id="sectionTitle">Discover music</h2>
+                            <p id="playlistDescription" class="playlist-description d-none mb-0"></p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3"><button
+                                class="btn btn-sm btn-outline-danger d-none" id="deletePlaylistBtn" type="button"><i
+                                    class="bi bi-trash3 me-1"></i> Delete</button><span class="section-meta"
+                                id="songCount"></span></div>
+                    </div>
+                    <div class="row g-3" id="songsGrid"></div>
+                    <div class="empty-state d-none" id="emptyState">
+                        <i class="bi bi-music-note-list"></i>
+                        <h5 class="mt-3">No songs found</h5>
+                        <p>Try another search or choose a different section.</p>
+                    </div>
+                </section>
+
+                <section class="bottom-promo">
+                    <div><span class="eyebrow">A LITTLE NOTE</span>
+                        <h3>Tap a cover. Let the music take over.</h3>
+                        <p class="mb-0">Songs open on YouTube, while your likes and listening history stay saved in this
+                            browser.</p>
+                    </div>
+                    <i class="bi bi-headphones"></i>
+                </section>
+                <footer class="footer-note">MADE WITH <i class="bi bi-heart-fill"></i> FOR MUSIC LOVERS · SUR © <span
+                        id="year"></span> · A YouTube music discovery interface</footer>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create playlist modal -->
+    <div class="modal fade" id="createPlaylistModal" tabindex="-1" aria-labelledby="createPlaylistTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4">
+                <form id="playlistForm">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold" id="createPlaylistTitle">Create playlist</h5><button
+                            type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body pt-3">
+                        <label for="playlistName" class="form-label small fw-semibold">Playlist name</label>
+                        <input class="form-control mb-3" id="playlistName" maxlength="50"
+                            placeholder="e.g. Late night vibes" required>
+                        <label for="playlistDescriptionInput" class="form-label small fw-semibold">Description <span
+                                class="text-secondary fw-normal">(optional)</span></label>
+                        <textarea class="form-control" id="playlistDescriptionInput" rows="3" maxlength="140"
+                            placeholder="Add a short description..."></textarea>
+                    </div>
+                    <div class="modal-footer border-0 pt-0"><button type="button"
+                            class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button
+                            type="submit" class="btn btn-primary rounded-pill px-4">Create playlist</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add song to playlist modal -->
+    <div class="modal fade" id="addSongModal" tabindex="-1" aria-labelledby="addSongTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="addSongTitle">Add to playlist</h5><button type="button"
+                        class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-3">
+                    <label for="playlistSelect" class="form-label small fw-semibold">Choose playlist</label>
+                    <select class="form-select" id="playlistSelect">
+                        <option value="">Choose a playlist</option>
+                    </select>
+                    <p class="small text-secondary mt-2 mb-0 d-none" id="noPlaylistMessage">You haven't created a
+                        playlist yet. Create one using the + button in the sidebar.</p>
+                </div>
+                <div class="modal-footer border-0 pt-0"><button type="button" class="btn btn-light rounded-pill px-3"
+                        data-bs-dismiss="modal">Cancel</button><button type="button"
+                        class="btn btn-primary rounded-pill px-4" id="saveSongToPlaylistBtn">Add song</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast align-items-center border-0" role="status" aria-live="polite"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage"></div><button type="button"
+                    class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!--
+        <script src="assets/js/data.js"></script>
+        <script src="assets/js/storage.js"></script>
+        <script src="assets/js/ui.js"></script>
+        <script src="assets/js/app.js"></script>
+    -->
+    <script src="assets/js/dataService.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
